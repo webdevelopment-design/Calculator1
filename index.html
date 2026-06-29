@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:#1f2937;
+}
+
+.calculator{
+background:#111827;
+padding:20px;
+border-radius:15px;
+width:330px;
+box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+
+#display{
+width:100%;
+height:60px;
+font-size:28px;
+text-align:right;
+padding:10px;
+margin-bottom:15px;
+border:none;
+outline:none;
+border-radius:10px;
+background:#f3f4f6;
+}
+
+.buttons{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+}
+
+button{
+height:60px;
+border:none;
+border-radius:10px;
+font-size:20px;
+cursor:pointer;
+background:#374151;
+color:white;
+transition:.2s;
+}
+
+button:hover{
+background:#4b5563;
+}
+
+.operator{
+background:#f59e0b;
+}
+
+.equal{
+background:#22c55e;
+}
+
+.clear{
+background:#ef4444;
+}
+</style>
+
+</head>
+<body>
+
+<div class="calculator">
+
+<input type="text" id="display" readonly>
+
+<div class="buttons">
+
+<button class="clear" onclick="clearDisplay()">C</button>
+<button onclick="backspace()">⌫</button>
+<button onclick="append('%')">%</button>
+<button class="operator" onclick="append('/')">÷</button>
+
+<button onclick="append('7')">7</button>
+<button onclick="append('8')">8</button>
+<button onclick="append('9')">9</button>
+<button class="operator" onclick="append('*')">×</button>
+
+<button onclick="append('4')">4</button>
+<button onclick="append('5')">5</button>
+<button onclick="append('6')">6</button>
+<button class="operator" onclick="append('-')">−</button>
+
+<button onclick="append('1')">1</button>
+<button onclick="append('2')">2</button>
+<button onclick="append('3')">3</button>
+<button class="operator" onclick="append('+')">+</button>
+
+<button onclick="append('.')">.</button>
+<button onclick="append('0')">0</button>
+<button onclick="square()">x²</button>
+<button class="equal" onclick="calculate()">=</button>
+
+</div>
+
+</div>
+
+<script>
+const display=document.getElementById("display");
+
+function append(value){
+display.value+=value;
+}
+
+function clearDisplay(){
+display.value="";
+}
+
+function backspace(){
+display.value=display.value.slice(0,-1);
+}
+
+function square(){
+if(display.value!=""){
+display.value=Math.pow(Number(display.value),2);
+}
+}
+
+function calculate(){
+try{
+display.value=eval(display.value);
+}
+catch{
+display.value="Error";
+}
+}
+
+document.addEventListener("keydown",function(e){
+
+if("0123456789+-*/.%".includes(e.key)){
+append(e.key);
+}
+
+if(e.key==="Enter"){
+e.preventDefault();
+calculate();
+}
+
+if(e.key==="Backspace"){
+backspace();
+}
+
+if(e.key==="Escape"){
+clearDisplay();
+}
+
+});
+</script>
+
+</body>
+</html>
